@@ -1,0 +1,235 @@
+/* PDF Viewer Container - Full height with dark gradient background */
+.pdf-viewer-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated background effect */
+.pdf-viewer-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(147, 51, 234, 0.15) 0%, transparent 70%);
+    animation: pulse-bg 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.pdf-viewer-container::after {
+    content: '';
+    position: absolute;
+    bottom: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+    animation: pulse-bg 4s ease-in-out infinite;
+    animation-delay: 2s;
+    pointer-events: none;
+}
+
+@keyframes pulse-bg {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1.1);
+    }
+}
+
+/* Header Section */
+.viewer-header {
+    position: relative;
+    z-index: 10;
+    padding: 2rem 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.viewer-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.viewer-header p {
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* Navigation Button */
+.nav-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin-bottom: 1rem;
+}
+
+.nav-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateX(-4px);
+}
+
+.nav-button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform 0.3s ease;
+}
+
+.nav-button:hover svg {
+    transform: translateX(-2px);
+}
+
+/* Viewer Wrapper - Main flipbook container */
+.viewer-wrapper {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* DFlip Book Styling */
+._df_book {
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(147, 51, 234, 0.3);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #1a1a2e;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+._df_book:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(147, 51, 234, 0.4);
+}
+
+/* Footer Section */
+.viewer-footer {
+    position: relative;
+    z-index: 10;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.viewer-footer p {
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .viewer-header {
+        padding: 1.5rem 1rem;
+    }
+
+    .viewer-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .viewer-header p {
+        font-size: 0.875rem;
+    }
+
+    .viewer-wrapper {
+        padding: 1.5rem 1rem;
+    }
+
+    ._df_book {
+        max-width: 100%;
+    }
+
+    .viewer-footer {
+        padding: 1rem;
+    }
+
+    .viewer-footer p {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .viewer-header h1 {
+        font-size: 1.25rem;
+    }
+
+    .nav-button {
+        padding: 0.625rem 1.25rem;
+        font-size: 0.875rem;
+    }
+
+    .viewer-wrapper {
+        padding: 1rem 0.5rem;
+    }
+}
+
+/* Loading animation for when flipbook is initializing */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+._df_book[data-loading="true"] {
+    background: linear-gradient(90deg,
+            #1a1a2e 0%,
+            #2d2d44 50%,
+            #1a1a2e 100%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
